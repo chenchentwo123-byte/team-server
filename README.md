@@ -60,3 +60,29 @@ docker compose down
 | redis | 存登录会话。重启 app 不会把所有人踢下线 |
 
 登录失败 10 分钟内超过 8 次会暂时锁定。密码至少 8 位。会话 cookie 带 `HttpOnly` 和 `SameSite`。
+
+## English
+
+A shared daily journal for a small team on one local network. Everyone writes
+their own, everyone sees who has and hasn't written today, and an admin rolls
+the week into one report and exports it.
+
+```bash
+git clone https://github.com/chenchentwo123-byte/team-server.git
+cd team-server
+cp .env.example .env
+docker compose up -d --build
+```
+
+Set the two passwords in `.env` first. Then open `http://<this-machine>:8876/`.
+The first admin comes from `ADMIN_NAME` and `ADMIN_PASS`; add more people from
+the web UI after that.
+
+Plain HTTP. Run it only on a network you trust, never exposed to the internet.
+
+Three containers: the app (FastAPI), PostgreSQL for records and accounts, and
+Redis for sessions, so restarting the app does not log everyone out. Data lives
+in Docker volumes and survives `docker compose down`.
+
+Licensed under the [MIT License](LICENSE). The single-user offline edition is
+[worklog](https://github.com/chenchentwo123-byte/worklog).
