@@ -4,6 +4,10 @@
 
 拿到手之后两条命令就能跑起来。需要 Docker。
 
+![全员页](screenshot-board.png)
+
+![管理页](screenshot-admin.png)
+
 ## 启动
 
 ```bash
